@@ -11,8 +11,7 @@ env:
 build-docs:
 	cd docs && poetry run make clean html
 
-deploy-docs:
-	make build-docs
+deploy-docs: build-docs
 	poetry run ghp-import -n -p docs/build/html/
 
 format:
@@ -34,9 +33,5 @@ build:
 	poetry build
 
 # usage: `make release version=0.0.0`
-release:
-	make test
-	@echo ""
-	make lint
-	@echo ""
+release: test lint
 	./release.sh "$(version)"
