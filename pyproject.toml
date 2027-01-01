@@ -1,6 +1,6 @@
 [project]
 name = "stage-left"
-version = "0.3.0"
+version = "0.3.1"
 description = "Parse [x]it! documents into python data structures"
 authors = [{name = "chris48s"}]
 license = "MIT"

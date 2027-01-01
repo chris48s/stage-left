@@ -1,5 +1,10 @@
 # Changelog
 
+## 📦 0.3.1
+
+* Fix unquoted tag directly before continuation line
+* Tested on python 3.15
+
 ## 📦 0.3.0
 
 * Drop testing on python < 3.10
