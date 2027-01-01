@@ -1,5 +1,6 @@
 import pytest
 
+from stage_left import parse_text
 from stage_left.parser import classify_lines, parse_item
 from stage_left.types import Tag
 
@@ -97,3 +98,14 @@ def test_tags_invalid(item):
     input_, expected = item
     parsed_item = parse_item(classify_lines([input_]))
     assert parsed_item.tags == expected
+
+
+# regression test for https://github.com/chris48s/stage-left/issues/155
+@pytest.mark.parametrize("separator", ["\n    ", "\t"])
+def test_unquoted_tag_before_whitespace(separator):
+    item = parse_text(f"[ ] Send #owner=Alex{separator}before lunch")[0].items[0]
+    assert item.tags == {Tag(key="owner", value="Alex")}
+    assert (
+        item.format_description(with_tags=False, normalize_whitespace=True)
+        == "Send before lunch"
+    )

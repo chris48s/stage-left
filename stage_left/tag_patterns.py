@@ -26,7 +26,7 @@ _UNICODE_PUNCTUATION = [
     if unicodedata.category(chr(i)).startswith("P")
 ]
 _TAG_UNICODE_PUNCTUATION = "".join([c for c in _UNICODE_PUNCTUATION])
-_UNQUOTED_KEY_VALUE_END = r"(?=[ " + _TAG_UNICODE_PUNCTUATION + r"]|$)"
+_UNQUOTED_KEY_VALUE_END = r"(?=[\s" + _TAG_UNICODE_PUNCTUATION + r"]|$)"
 UNQUOTED_KEY_VALUE_TAG_PATTERN = re.compile(
     _TAG_START + _TAG_KEY + r"=([\w\d_-]*)" + _UNQUOTED_KEY_VALUE_END, re.U
 )
